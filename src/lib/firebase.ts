@@ -29,7 +29,7 @@ let analyticsPromise: Promise<Analytics | null> | null = null;
 export function getFirebaseAnalytics() {
   if (typeof window === "undefined") return Promise.resolve(null);
   if (!analyticsPromise) {
-    analyticsPromise = isSupported().then((ok) => (ok ? getAnalytics(firebaseApp) : null));
+    analyticsPromise = isSupported().then((ok) => (ok && firebaseApp ? getAnalytics(firebaseApp) : null));
   }
   return analyticsPromise;
 }
