@@ -1,14 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useHashNavClick } from "@/lib/hash-nav";
 import { trackEvent } from "@/lib/analytics";
-import { X, MessageCircle, Mail } from "lucide-react";
+import { X, MessageCircle } from "lucide-react";
 
 function Logo() {
   return (
     <div className="flex items-center gap-2.5">
-      <img src="/rare-3.png" alt="Rarecoin" className="h-8 w-auto" />
+      <Image src="/rare-3.png" alt="Rarecoin" width={33} height={32} className="h-8 w-auto" />
       <span className="font-heading text-base font-bold tracking-tight text-white">
         Rarecoin
       </span>
@@ -40,7 +41,8 @@ const footerLinks = [
   {
     heading: "Community",
     links: [
-      { label: "Membership Tiers",   href: "/#community" },
+      { label: "Articles",           href: "/articles" },
+      { label: "Membership Tiers",   href: "/articles#community" },
       { label: "Contributor Rewards",href: "/#utility" },
       { label: "Contact",            href: "/contact" },
     ],
@@ -50,6 +52,7 @@ const footerLinks = [
     links: [
       { label: "Disclaimer",   href: "/legal#disclaimer" },
       { label: "Risk Factors", href: "/legal#risk-factors" },
+      { label: "Facts & Contract", href: "/facts" },
       { label: "FAQ",          href: "/faq" },
       { label: "About",        href: "/about" },
     ],
@@ -59,7 +62,6 @@ const footerLinks = [
 const socials = [
   { icon: X,             href: "https://x.com/TherealRarecoin", label: "X" },
   { icon: MessageCircle, href: "https://t.me/Therealrarecoin",   label: "Telegram" },
-  { icon: Mail,          href: "mailto:hello@rarecoin.io",       label: "Email" },
 ];
 
 export default function Footer() {

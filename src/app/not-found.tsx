@@ -25,7 +25,7 @@ const quickLinks = [
   { icon: Home,       label: "Home",        desc: "Back to the start",              href: "/" },
   { icon: Compass,    label: "About",       desc: "What Rarecoin stands for",        href: "/about" },
   { icon: Coins,      label: "Tokenomics",  desc: "Supply, burns, fee splits",       href: "/tokenomics" },
-  { icon: Users,      label: "Community",   desc: "Membership tiers and how to join", href: "/#community" },
+  { icon: Users,      label: "Articles",    desc: "Updates, community, and how to join", href: "/articles" },
   { icon: HelpCircle, label: "FAQ",         desc: "Legitimacy, contract, chain",     href: "/faq" },
 ];
 

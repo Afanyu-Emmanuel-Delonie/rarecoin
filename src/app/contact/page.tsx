@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, X, MessageCircle, Mail, Check } from "lucide-react";
+import { ArrowRight, X, MessageCircle, Check } from "lucide-react";
 import { submitContactForm } from "@/app/actions/sendNotification";
 import { initialContactFormState } from "@/app/actions/types";
 import { trackEvent } from "@/lib/analytics";
@@ -14,7 +14,6 @@ gsap.registerPlugin(ScrollTrigger);
 const socials = [
   { icon: X,             label: "X / Twitter", handle: "@TherealRarecoin",   href: "https://x.com/TherealRarecoin" },
   { icon: MessageCircle, label: "Telegram",     handle: "Join the chat",      href: "https://t.me/Therealrarecoin" },
-  { icon: Mail,          label: "Email",        handle: "hello@rarecoin.io",  href: "mailto:hello@rarecoin.io" },
 ];
 
 export default function ContactPage() {
