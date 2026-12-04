@@ -28,6 +28,7 @@ export async function submitContactForm(
   if (name.length > 200 || subject.length > 200 || message.length > 5000) return { status: "error", message: "One of the fields is too long." };
 
   try {
+    if (!db) throw new Error("Firestore not initialized");
     await addDoc(collection(db, CONTACTS_COLLECTION), {
       name,
       email,

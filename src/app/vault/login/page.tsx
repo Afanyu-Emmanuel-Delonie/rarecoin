@@ -53,7 +53,7 @@ export default function VaultLogin() {
     setLoading(true);
     setError("");
     try {
-      await signInWithPopup(auth, new GoogleAuthProvider());
+      await signInWithPopup(auth!, new GoogleAuthProvider());
       router.push("/vault");
     } catch (err) {
       setError(mapAuthError(err));
@@ -66,7 +66,7 @@ export default function VaultLogin() {
     setLoading(true);
     setError("");
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(auth!, email, password);
       router.push("/vault");
     } catch (err) {
       setError(mapAuthError(err));

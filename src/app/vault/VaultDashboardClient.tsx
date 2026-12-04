@@ -54,7 +54,7 @@ export default function VaultDashboard({ adminEmail, initialContacts, initialWai
   const removeWaitlistEntry = async (entry: WaitlistRecord) => {
     setPendingIds((s) => new Set(s).add(entry.id));
     setWaitlist((list) => list.filter((w) => w.id !== entry.id));
-    const idToken = await auth.currentUser?.getIdToken();
+    const idToken = await auth!.currentUser?.getIdToken();
     const result = idToken
       ? await deleteWaitlistEntry(entry.id, idToken)
       : { ok: false, error: "Not signed in." };
@@ -68,7 +68,7 @@ export default function VaultDashboard({ adminEmail, initialContacts, initialWai
   const removeContactEntry = async (entry: ContactRecord) => {
     setPendingIds((s) => new Set(s).add(entry.id));
     setContacts((list) => list.filter((c) => c.id !== entry.id));
-    const idToken = await auth.currentUser?.getIdToken();
+    const idToken = await auth!.currentUser?.getIdToken();
     const result = idToken
       ? await deleteContactEntry(entry.id, idToken)
       : { ok: false, error: "Not signed in." };
@@ -79,7 +79,7 @@ export default function VaultDashboard({ adminEmail, initialContacts, initialWai
     }
   };
 
-  const logout = async () => { await signOut(auth); router.push("/vault/login"); };
+  const logout = async () => { await signOut(auth!); router.push("/vault/login"); };
 
   return (
     <div className="min-h-screen bg-[#08090D] py-26">
