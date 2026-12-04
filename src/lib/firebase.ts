@@ -13,12 +13,14 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-export const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const hasConfig = Boolean(firebaseConfig.apiKey && firebaseConfig.appId);
 
-// Only used client-side (vault login's Google sign-in). getAuth() itself is
-// safe to call during SSR — it just can't complete a sign-in there.
-export const auth = getAuth(firebaseApp);
-export const db = getFirestore(firebaseApp);
+export const firebaseApp = hasConfig
+  ? getApps().length ? getApp() : initializeApp(firebaseConfig)
+  : null;
+
+export const auth = firebaseApp ? getAuth(firebaseApp) : null;
+export const db = firebaseApp ? getFirestore(firebaseApp) : null;
 
 let analyticsPromise: Promise<Analytics | null> | null = null;
 

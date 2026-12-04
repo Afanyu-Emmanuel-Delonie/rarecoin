@@ -14,7 +14,7 @@ export default function VaultPage() {
   const [waitlist, setWaitlist] = useState<WaitlistRecord[]>([]);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (user) => {
+    const unsub = onAuthStateChanged(auth!, async (user) => {
       if (!user) {
         router.replace("/vault/login");
         return;
