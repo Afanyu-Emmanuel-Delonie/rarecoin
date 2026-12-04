@@ -23,7 +23,7 @@ export default function Hero() {
           <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
         <Link
-          href="#find-us"
+          href="/articles#find-us"
           className="page-hero-cta inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/6 px-6 py-3 text-sm font-semibold text-white/80 transition-all hover:border-white/30 hover:bg-white/10"
         >
           Join the Community

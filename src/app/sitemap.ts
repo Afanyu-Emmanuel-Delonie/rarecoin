@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://rarecoin.io";
+import { SITE_URL } from "@/lib/site-config";
 
 const routes: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
   { path: "", changeFrequency: "weekly", priority: 1 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tokenomics", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/articles", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/get-rare", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/facts", changeFrequency: "weekly", priority: 0.9 },
   { path: "/faq", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/docs", changeFrequency: "monthly", priority: 0.9 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.4 },
-  { path: "/join", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/legal", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

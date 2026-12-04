@@ -1,4 +1,4 @@
-const SITE_URL = "https://rarecoin.io";
+import { SITE_URL } from "@/lib/site-config";
 
 export default function BreadcrumbSchema({ items }: { items: { name: string; path: string }[] }) {
   const jsonLd = {

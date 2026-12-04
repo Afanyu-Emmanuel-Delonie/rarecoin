@@ -317,7 +317,7 @@ export default function Roadmap() {
             Actual timing depends on community activity and market conditions. Each phase is a stated intention, not a guarantee, and every milestone is disclosed publicly.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/#community"
+            <Link href="/articles#find-us"
               className="road-cta group inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-6 py-3 text-sm font-semibold text-[#08090D] transition-all hover:bg-[#F0D77A] hover:gap-3">
               Join the Community <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
             </Link>

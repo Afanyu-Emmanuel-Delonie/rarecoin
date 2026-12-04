@@ -6,6 +6,9 @@ import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import BackToTop from "@/components/back-to-top";
 import AnalyticsTracker from "@/components/analytics-tracker";
+import { SITE_URL } from "@/lib/site-config";
+import { CANONICAL_DESCRIPTION } from "@/lib/facts";
+import { RARE_CONFIG } from "@/lib/token-config";
 import "./globals.css";
 
 const syne = Syne({
@@ -20,13 +23,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rarecoin.io"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Rarecoin (RARE): Fair-Launch Token on Proof, Solana",
     template: "%s | Rarecoin (RARE) on Proof",
   },
-  description:
-    "Rarecoin (RARE) is a fixed-supply, fair-launch SPL token on Solana, launched through Proof's bonding curve. No presale, no team allocation, 100% public from the first trade.",
+  description: CANONICAL_DESCRIPTION,
   keywords: ["Rarecoin", "RARE token", "Rarecoin Proof", "Rarecoin fair launch", "RARE Solana", "Proof bonding curve", "fair launch token", "community token", "SPL token"],
   alternates: {
     canonical: "/",
@@ -41,26 +43,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://rarecoin.io",
+    url: SITE_URL,
     siteName: "Rarecoin",
     title: "Rarecoin (RARE): Own the Rare. Shape the Future.",
     description:
       "A fixed-supply, community-first token on Solana, launched fairly through Proof. No presale, no team allocation, 100% public from the first trade.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Rarecoin (RARE): Own the Rare. Shape the Future.",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Rarecoin (RARE): Own the Rare. Shape the Future.",
     description:
       "A fixed-supply, community-first token on Solana, launched fairly through Proof. No presale, no team allocation, 100% public from the first trade.",
-    images: ["/og-image.png"],
     creator: "@TherealRarecoin",
     site: "@TherealRarecoin",
   },
@@ -80,11 +73,22 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Rarecoin",
   alternateName: "RARE",
-  url: "https://rarecoin.io",
-  logo: "https://rarecoin.io/rarecoin.svg",
-  description:
-    "Rarecoin (RARE) is a fixed-supply, fair-launch SPL token on Solana, launched through Proof's bonding curve.",
-  sameAs: ["https://x.com/TherealRarecoin"],
+  url: SITE_URL,
+  logo: `${SITE_URL}/rarecoin.svg`,
+  description: CANONICAL_DESCRIPTION,
+  sameAs: [
+    "https://x.com/TherealRarecoin",
+    "https://t.me/Therealrarecoin",
+    RARE_CONFIG.dexScreenerUrl,
+  ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Rarecoin",
+  url: SITE_URL,
+  description: CANONICAL_DESCRIPTION,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -97,6 +101,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <AnalyticsTracker />
         <Nav />

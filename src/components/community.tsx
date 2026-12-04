@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { X, MessageCircle, Mail, ArrowRight, CheckCircle2, Users, Zap, Shield } from "lucide-react";
+import { X, MessageCircle, ArrowRight, CheckCircle2, Users, Zap, Shield } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,7 +57,6 @@ const tiers = [
 const socials = [
   { icon: X,             label: "X / Twitter", handle: "@TherealRarecoin",  href: "https://x.com/TherealRarecoin" },
   { icon: MessageCircle, label: "Telegram",     handle: "Join the chat",     href: "https://t.me/Therealrarecoin" },
-  { icon: Mail,          label: "Email",        handle: "hello@rarecoin.io", href: "mailto:hello@rarecoin.io" },
 ];
 
 const principles = [
@@ -194,7 +193,7 @@ export default function Community() {
             <h2 className="font-heading text-4xl font-bold text-white md:text-5xl">Join the conversation.</h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {socials.map(({ icon: Icon, label, handle, href }) => (
               <a
                 key={label}
